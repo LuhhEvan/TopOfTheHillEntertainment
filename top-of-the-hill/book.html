@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Book Top of the Hill Entertainment for a club night, private party, or brand event in Atlanta."
+    />
+    <title>Book the crew — Top of the Hill Entertainment</title>
+    <link rel="icon" href="images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=nobox" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Top of the Hill Entertainment" />
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav">
+        <a href="index.html">Overview</a>
+        <a href="right-my-wrongs.html">Right My Wrongs</a>
+        <a href="media.html">The parties</a>
+        <a href="company.html">The company</a>
+        <a href="book.html" aria-current="page">Book the crew</a>
+        <a href="home.html#contact">Contact</a>
+        <a href="social.html">Social media</a>
+      </nav>
+    </header>
+    <main>
+      <section class="book" id="book">
+        <div class="book-pitch">
+          <p class="kicker">Book the crew</p>
+          <h2>Tell us the night you want.</h2>
+          <p>Date, city, and the kind of room. We reply with whether we can run it.</p>
+          <p class="direct">
+            Or reach us directly.
+            <a href="tel:+14049779856">404-977-9856</a>
+            <a href="mailto:topofthehill.ent1@gmail.com">topofthehill.ent1@gmail.com</a>
+            <a href="https://www.instagram.com/toth.ent/" target="_blank" rel="noopener noreferrer">@toth.ent</a>
+          </p>
+        </div>
+        <form class="book-form" id="book-form">
+          <label>
+            Name
+            <input id="book-name" autocomplete="name" />
+          </label>
+          <label>
+            Email
+            <input id="book-email" type="email" autocomplete="email" />
+          </label>
+          <div class="split">
+            <label>
+              Date
+              <input id="book-date" type="date" min="2026-12-11" />
+            </label>
+            <label>
+              City
+              <input id="book-city" />
+            </label>
+          </div>
+          <fieldset>
+            <legend>Kind of night</legend>
+            <div class="chips">
+              <label class="chip on">
+                <input type="radio" name="type" value="Club night" checked />
+                Club night
+              </label>
+              <label class="chip">
+                <input type="radio" name="type" value="Private party" />
+                Private party
+              </label>
+              <label class="chip">
+                <input type="radio" name="type" value="Brand event" />
+                Brand event
+              </label>
+            </div>
+          </fieldset>
+          <label>
+            About how many guests
+            <input id="book-guests" inputmode="numeric" value="80" />
+          </label>
+          <label>
+            Budget
+            <input id="book-budget" inputmode="decimal" />
+          </label>
+          <label>
+            Anything we should know
+            <textarea id="book-note" rows="3"></textarea>
+          </label>
+          <p class="form-error" id="book-error" hidden></p>
+          <button class="solid" type="submit">Send the request</button>
+        </form>
+        <div class="confirm" id="book-confirm" hidden role="status"></div>
+      </section>
+    </main>
+    <footer class="footer">
+      <img src="images/logo.png" alt="" />
+      <a href="tel:+14049779856">404-977-9856</a>
+      <a href="mailto:topofthehill.ent1@gmail.com">topofthehill.ent1@gmail.com</a>
+      <a href="https://www.instagram.com/toth.ent/" target="_blank" rel="noopener noreferrer">@toth.ent</a>
+      <a href="https://www.tiktok.com/@topofthehill55" target="_blank" rel="noopener noreferrer">@toth.ent</a>
+    </footer>
+    <script>
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector("#site-nav");
+      const form = document.querySelector("#book-form");
+      const error = document.querySelector("#book-error");
+      const confirmBox = document.querySelector("#book-confirm");
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "Close" : "Menu";
+      });
+
+      form.addEventListener("change", (event) => {
+        if (event.target.name !== "type") return;
+        form.querySelectorAll(".chip").forEach((chip) => {
+          chip.classList.toggle("on", chip.querySelector("input").checked);
+        });
+      });
+
+      const esc = (value) =>
+        String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const name = document.querySelector("#book-name").value.trim();
+        const email = document.querySelector("#book-email").value.trim();
+        const date = document.querySelector("#book-date").value;
+        const city = document.querySelector("#book-city").value.trim();
+        const guests = Number(document.querySelector("#book-guests").value);
+        const budget = document.querySelector("#book-budget").value.trim();
+        const note = document.querySelector("#book-note").value.trim();
+        const type = form.querySelector('input[name="type"]:checked').value;
+        const submitButton = form.querySelector('button[type="submit"]');
+
+        if (!name || !city || !date) {
+          error.hidden = false;
+          error.textContent = "Name, city, and date are required.";
+          return;
+        }
+        if (!emailOk.test(email)) {
+          error.hidden = false;
+          error.textContent = "Add an email we can reply to.";
+          return;
+        }
+        if (!Number.isFinite(guests) || guests < 1) {
+          error.hidden = false;
+          error.textContent = "Guest count needs to be at least 1.";
+          return;
+        }
+
+        error.hidden = true;
+        submitButton.disabled = true;
+        submitButton.textContent = "Sending...";
+
+        try {
+          const response = await fetch("https://formsubmit.co/ajax/topofthehill.ent1@gmail.com", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
+            body: JSON.stringify({
+              Name: name,
+              Email: email,
+              Date: date,
+              City: city,
+              "Kind of night": type,
+              Guests: String(guests),
+              Budget: budget || "Not given",
+              Note: note || "None",
+              _subject: `Book the crew: ${type} in ${city}`,
+              _template: "table",
+              _captcha: "false",
+              _replyto: email,
+            }),
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok || String(result.success) !== "true") {
+            throw new Error(result.message || "The request did not send. Try again.");
+          }
+        } catch (sendError) {
+          error.hidden = false;
+          error.textContent = sendError.message || "The request did not send. Try again.";
+          submitButton.disabled = false;
+          submitButton.textContent = "Send the request";
+          return;
+        }
+
+        submitButton.disabled = false;
+        submitButton.textContent = "Send the request";
+        form.hidden = true;
+        confirmBox.hidden = false;
+        confirmBox.innerHTML = `
+          <p class="kicker green">Request sent</p>
+          <h3>${esc(type)} in ${esc(city)}</h3>
+          <p>${esc(name)}, we sent ${esc(date)} for about ${esc(guests)} guests${budget ? `, budget ${esc(budget)}` : ""} to topofthehill.ent1@gmail.com.</p>
+          <button type="button" class="ghost" id="book-reset">Send another</button>
+        `;
+        confirmBox.querySelector("#book-reset").addEventListener("click", () => {
+          confirmBox.hidden = true;
+          form.hidden = false;
+          form.reset();
+          form.querySelectorAll(".chip").forEach((chip) => {
+            chip.classList.toggle("on", chip.querySelector("input").checked);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

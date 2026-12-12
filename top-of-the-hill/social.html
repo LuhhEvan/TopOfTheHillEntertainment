@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Top of the Hill Entertainment on Instagram and TikTok, @toth.ent."
+    />
+    <title>Social media — Top of the Hill Entertainment</title>
+    <link rel="icon" href="images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=tabs" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Top of the Hill Entertainment" />
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="nav">
+        <a href="index.html">Overview</a>
+        <a href="right-my-wrongs.html">Right My Wrongs</a>
+        <a href="media.html">The parties</a>
+        <a href="company.html">The company</a>
+        <a href="book.html">Book the crew</a>
+        <a href="home.html#contact">Contact</a>
+        <a href="social.html" aria-current="page">Social media</a>
+      </nav>
+    </header>
+    <main>
+      <section class="videos" id="social">
+        <div>
+          <p class="kicker">Social media</p>
+          <h2>Find the crew.</h2>
+          <p>Take a look at Top of the Hill on Instagram and TikTok.</p>
+        </div>
+        <div class="social-actions">
+          <a class="solid" href="https://www.instagram.com/toth.ent/" target="_blank" rel="noopener noreferrer"
+            >Instagram @toth.ent</a
+          >
+          <a class="solid" href="https://www.tiktok.com/@topofthehill55" target="_blank" rel="noopener noreferrer"
+            >TikTok @toth.ent</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <img src="images/logo.png" alt="" />
+      <a href="tel:+14049779856">404-977-9856</a>
+      <a href="mailto:topofthehill.ent1@gmail.com">topofthehill.ent1@gmail.com</a>
+      <a href="https://www.instagram.com/toth.ent/" target="_blank" rel="noopener noreferrer">@toth.ent</a>
+      <a href="https://www.tiktok.com/@topofthehill55" target="_blank" rel="noopener noreferrer">@toth.ent</a>
+    </footer>
+    <script>
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector("#site-nav");
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "Close" : "Menu";
+      });
+    </script>
+  </body>
+</html>

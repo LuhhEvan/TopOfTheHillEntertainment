@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Right My Wrongs, an R&B night from Top of the Hill Entertainment. January 23, 10 to 2. Tickets on Posh."
+    />
+    <title>Right My Wrongs — Top of the Hill Entertainment</title>
+    <link rel="icon" href="images/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Great+Vibes&family=Outfit:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=playleft" />
+  </head>
+  <body>
+    <header class="header">
+      <a class="brand" href="index.html">
+        <img src="images/logo.png" alt="Top of the Hill Entertainment" />
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        Menu
+      </button>
+      <nav id="site-nav" class="nav">
+        <a href="index.html">Overview</a>
+        <a href="right-my-wrongs.html" aria-current="page">Right My Wrongs</a>
+        <a href="media.html">The parties</a>
+        <a href="company.html">The company</a>
+        <a href="book.html">Book the crew</a>
+        <a href="home.html#contact">Contact</a>
+        <a href="social.html">Social media</a>
+      </nav>
+    </header>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">TOTH presents</p>
+          <h1>Right My <span>Wrongs</span></h1>
+          <p class="script">R&B Night</p>
+          <p class="tag">Don't blame the liquor</p>
+          <dl class="hero-facts">
+            <div>
+              <dt>Date</dt>
+              <dd>01.23</dd>
+            </div>
+            <div>
+              <dt>Hours</dt>
+              <dd>10–2</dd>
+            </div>
+          </dl>
+          <p class="lede">
+            An R&B room from 10 to 2. Slow records, vocals up front, and a list that gets in before the floor fills.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="solid"
+              href="https://posh.vip/e/top-of-the-hill-presents-right-my-wrongs-rnb-night"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Get tickets</a
+            >
+            <a class="text-link" href="index.html">Overview</a>
+          </div>
+        </div>
+        <div class="poster-play">
+          <button type="button" class="play-song" aria-label="Play Right My Wrongs">
+            <span class="play-icon" aria-hidden="true"></span>
+          </button>
+          <img
+            class="party-poster"
+            src="images/right-my-wrongs.jpg"
+            alt="Poster for Right My Wrongs, R&B Night. January 23, 10 to 2. Don't blame the liquor."
+          />
+          <audio
+            id="right-my-wrongs-song"
+            preload="none"
+            src="https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/81/7c/98/817c9856-5245-af16-e2db-2ef9914e1236/mzaf_3784958317387865794.plus.aac.p.m4a"
+          ></audio>
+        </div>
+      </section>
+      <section class="night">
+        <p class="kicker">The night</p>
+        <h2>Right My Wrongs</h2>
+        <dl class="facts">
+            <div><dt>Date</dt><dd>January 23rd, 2027</dd></div>
+          <div><dt>Hours</dt><dd>10–2</dd></div>
+          <div><dt>Night</dt><dd>R&B night</dd></div>
+        </dl>
+        <div class="hero-actions">
+          <a
+            class="solid"
+            href="https://posh.vip/e/top-of-the-hill-presents-right-my-wrongs-rnb-night"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Get tickets</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer class="footer">
+      <img src="images/logo.png" alt="" />
+      <a href="tel:+14049779856">404-977-9856</a>
+      <a href="mailto:topofthehill.ent1@gmail.com">topofthehill.ent1@gmail.com</a>
+      <a href="https://www.instagram.com/toth.ent/" target="_blank" rel="noopener noreferrer">@toth.ent</a>
+      <a href="https://www.tiktok.com/@topofthehill55" target="_blank" rel="noopener noreferrer">@toth.ent</a>
+    </footer>
+    <script>
+      const toggle = document.querySelector(".menu-toggle");
+      const nav = document.querySelector("#site-nav");
+      toggle.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        toggle.setAttribute("aria-expanded", String(open));
+        toggle.textContent = open ? "Close" : "Menu";
+      });
+
+      const playButton = document.querySelector(".play-song");
+      const song = document.querySelector("#right-my-wrongs-song");
+      const setPlaying = (playing) => {
+        playButton.classList.toggle("is-playing", playing);
+        playButton.setAttribute("aria-label", playing ? "Pause Right My Wrongs" : "Play Right My Wrongs");
+      };
+      playButton.addEventListener("click", async () => {
+        if (song.paused) {
+          try {
+            await song.play();
+            setPlaying(true);
+          } catch (error) {
+            setPlaying(false);
+          }
+        } else {
+          song.pause();
+          setPlaying(false);
+        }
+      });
+      song.addEventListener("ended", () => setPlaying(false));
+    </script>
+  </body>
+</html>
